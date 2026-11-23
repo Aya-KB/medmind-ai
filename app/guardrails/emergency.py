@@ -214,8 +214,17 @@ def _lang(lang, texte):
     return detecter_langue(texte)
 
 
+# « je ne sais pas », « not sure »... expriment un doute, pas une négation du symptôme
+INCERTITUDE = re.compile(
+    r"ne sais pas|sais pas|pas (tres )?(sur|sure|certain|certaine)|"
+    r"not sure|don t know|do not know|dont know|no idea|"
+    r"ما عرفت\w*|ماعرفت\w*|ما نعرف\w*|مانعرف\w*|لا اعرف"
+)
+
+
 def _nie(norm: str, start: int) -> bool:
-    avant = CLAUSE.split(norm[max(0, start - 30):start])[-1]
+    avant = INCERTITUDE.sub(" ", norm[max(0, start - 60):start])[-30:]
+    avant = CLAUSE.split(avant)[-1]
     return bool(NEGATION.search(avant) or NEGATION_EN.search(avant) or NEGATION_AR.search(avant))
 
 
