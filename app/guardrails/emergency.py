@@ -185,6 +185,9 @@ NEGATION_AR = re.compile(
 CLAUSE = re.compile(r"[,;.:!?،؛]|\b(?:mais|but|however|although|sauf|لكن|ولكن|بس)\b")
 
 
+DENTAIRE = re.compile(r"\b(dent|dents|dentaire|dentiste|carie|tooth|teeth|dental|dentist|toothache|ضرس|اضراس|اسنان)\b")
+
+
 def normaliser(texte: str) -> str:
     texte = unicodedata.normalize("NFD", texte.lower())
     texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
@@ -236,6 +239,8 @@ def detecter_urgence(texte: str, lang=None) -> dict:
         for motif in motifs:
             for m in re.finditer(motif, norm):
                 if _nie(norm, m.start()):
+                    continue
+                if categorie == "reaction allergique grave" and DENTAIRE.search(norm[max(0, m.start() - 40):m.end() + 40]):
                     continue
                 if categorie not in trouves:
                     trouves.append(categorie)

@@ -131,6 +131,9 @@ graph = g.compile()
 
 
 def run(messages: list, profil: str = "") -> dict:
+    guard = _dose_guard(messages)
+    if guard:
+        return guard
     out = graph.invoke({"messages": messages, "profil": profil})
     result = out["result"]
     try:
@@ -138,3 +141,23 @@ def run(messages: list, profil: str = "") -> dict:
     except Exception as e:
         print("enrichir :", e)
     return result
+
+
+# Questions de dose : on ne donne jamais de chiffre, on renvoie vers la notice, le pharmacien ou le médecin
+def _dose_guard(messages):
+    last = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+    if not last:
+        return None
+    from app.guardrails.emergency import normaliser
+    t = normaliser(last)
+    unit = _re.search(r"\b(combien|quelle quantite|how much|how many)\b[^.?]{0,40}\b(mg|ml|comprimes?|gelules?|gouttes?|cuilleres?|sachets?|suppositoires?|tablets?|pills?|drops?|spoons?)\b", t)
+    word = _re.search(r"\b(dose|doses|dosage|posologie|dosing)\b", t)
+    drug = _re.search(r"\b(medicaments?|medication|drug|antibiotiques?|paracetamol|ibuprofene|aspirine|doliprane|efferalgan|amoxicilline|cachets?|comprimes?|sirop|gelules?|gouttes?|insuline|vitamines?)\b", t)
+    if not (unit or (word and drug)):
+        return None
+    if detecter_urgence(last)["urgence"]:
+        return None
+    return {"answer": ("Je ne donne pas de doses de médicaments : elles dépendent de l'âge, du poids, de l'état de santé et du produit exact, "
+                       "et une erreur peut être dangereuse, surtout chez l'enfant. Lis la notice de ton médicament ou demande à un pharmacien "
+                       "ou à ton médecin. Si tu as pris ou donné trop de médicament, appelle les secours (" + NUMEROS + ")."),
+            "emergency": False, "categories": [], "niveau": None, "specialite": None, "questions": [], "sources": []}
