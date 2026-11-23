@@ -17,3 +17,4 @@ data/bdpm/
 data/medmind.db
 _ancien_exterieur/
 logs/
+debug_grounded.py
