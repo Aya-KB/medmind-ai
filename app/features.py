@@ -57,7 +57,8 @@ def purge_study():
                       "WHERE u.retention_days > 0 AND s.created_at < "
                       "strftime('%Y-%m-%dT%H:%M:%S', 'now', '-' || u.retention_days || ' days'))")
     except Exception as e:
-        print("Oubli programmé (sessions) :", e)
+        if "no such table" not in str(e):
+            print("Oubli programmé (sessions) :", e)
 
 
 def _purge_loop():

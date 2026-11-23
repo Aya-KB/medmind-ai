@@ -46,7 +46,7 @@ def faux_analyser(data):
             "explication": "Explication de test", "avertissement": "Avertissement de test"}
 
 
-main.run = faux_run
+main.multilingual = lambda messages, profil="", user=None: faux_run(messages, profil)
 memory.extraire_et_stocker = faux_extraction
 main.analyser = faux_analyser
 
