@@ -5,7 +5,8 @@ import { LogoMark } from './components/Logo'
 import Sidebar from './components/Sidebar'
 import MessageView from './components/MessageView'
 import Insights from './components/Insights'
-import CopilotTools, { COPILOT_TOOLS } from './CopilotTools'
+import Thinking from './components/Thinking'
+import CopilotTools from './CopilotTools'
 import Composer from './components/Composer'
 import { LimitsModal, MemoryModal } from './components/Modals'
 
@@ -22,6 +23,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const reqRef = useRef(0)
   const [sidebar, setSidebar] = useState(false)
   const [modal, setModal] = useState(null)
   const [toolTab, setToolTab] = useState(null)
@@ -63,6 +65,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
   })
 
   async function openConversation(id) {
+    reqRef.current++
     setLoading(true)
     try {
       const d = await api.conversation(id)
@@ -77,6 +80,8 @@ export default function Chat({ user, setUser, onBack, seed }) {
   }
 
   function newConversation() {
+    reqRef.current++
+    setLoading(false)
     setActiveId(null)
     setMessages([])
     setInput('')
@@ -134,8 +139,10 @@ export default function Chat({ user, setUser, onBack, seed }) {
     setInput('')
     setMessages((m) => [...m, { role: 'user', content: message }])
     setLoading(true)
+    const my = reqRef.current
     try {
       const data = await api.chat(activeId, message)
+      if (my !== reqRef.current) { refresh(); return }
       setActiveId(data.conversation_id)
       setMessages((m) => {
         const copy = m.slice()
@@ -145,9 +152,9 @@ export default function Chat({ user, setUser, onBack, seed }) {
       refresh()
     } catch (e) {
       guard(e)
-      setMessages((m) => [...m, errorMessage(e)])
+      if (my === reqRef.current) setMessages((m) => [...m, errorMessage(e)])
     } finally {
-      setLoading(false)
+      if (my === reqRef.current) setLoading(false)
     }
   }
 
@@ -195,7 +202,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
       <Sidebar user={user} conversations={visible} searchPending={searching && results === null}
                query={query} onQuery={setQuery} onlyStarred={onlyStarred}
                onToggleStarred={() => setOnlyStarred((v) => !v)}
-               activeId={activeId} busy={loading} open={sidebar}
+               activeId={activeId} busy={false} open={sidebar}
                onClose={() => setSidebar(false)} onNew={newConversation} onOpen={openConversation}
                onDelete={removeConversation}
                onRename={(id, title) => patchConversation(id, { title })}
@@ -225,11 +232,6 @@ export default function Chat({ user, setUser, onBack, seed }) {
             <h1>{firstName ? `Bonjour, ${firstName}` : 'Bonjour'}</h1>
             <p>Décris ce que tu ressens ou pose une question de santé. Je t'aide à évaluer l'urgence et à choisir le bon médecin.</p>
             <div className="hero-composer">{composer}</div>
-            <div className="tool-chips">
-              {COPILOT_TOOLS.map(([k, label]) => (
-                <button key={k} onClick={() => setToolTab(k)}>{label}</button>
-              ))}
-            </div>
             <div className="suggestions">
               {SUGGESTIONS.map((s) => (
                 <button key={s} onClick={() => send(s)} disabled={loading}>{s}</button>
@@ -243,13 +245,13 @@ export default function Chat({ user, setUser, onBack, seed }) {
                 {messages.map((m, i) => (
                   <div key={i}>
                     <MessageView m={m} index={i} canEdit={!loading} onEdit={editMessage} />
-                    <Insights m={m} />
+                    <Insights m={m} onAsk={send} showSuggestions={i === messages.length - 1 && !loading} />
                   </div>
                 ))}
                 {loading && (
                   <div className="msg assistant">
                     <div className="avatar-col"><LogoMark size={28} /></div>
-                    <div className="typing" aria-label="Réponse en cours"><span /><span /><span /></div>
+                    <Thinking />
                   </div>
                 )}
                 <div ref={endRef} />

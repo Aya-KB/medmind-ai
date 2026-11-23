@@ -85,6 +85,8 @@ export const api = {
   adminDelete: (id) => request('DELETE', '/api/admin/articles/' + id),
   adminReindex: () => request('POST', '/api/admin/reindex'),
   adminDoctors: () => request('GET', '/api/admin/doctors'),
+  adminStats: () => request('GET', '/api/admin/stats'),
+  adminOnline: () => request('GET', '/api/admin/online'),
   adminVerify: (id, verified) => request('POST', '/api/admin/users/' + id + '/verify', { verified }),
   drugScan: (file) => { const f = new FormData(); f.append('file', file); return request('POST', '/api/drug/scan', f, true) },
   drugSuggest: (q, classe) => request('GET', '/api/drug/suggest?q=' + encodeURIComponent(q || '') + (classe ? '&classe=' + encodeURIComponent(classe) : '')),

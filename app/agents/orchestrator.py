@@ -73,9 +73,14 @@ def n_rag(state):
     texte, hits = rag_answer(question)
     sources = [{"id": i + 1, "source": h["source"].rsplit(".", 1)[0], "page": h["page"], "score": h["score"], "url": h.get("url", "")}
                for i, h in enumerate(hits)]
-    return {"result": {"answer": texte, "emergency": False, "categories": [], "niveau": None,
+    from app.rag.grounded import suggest_questions
+    src = [] if "pas trouvé" in texte.lower() else cites(sources, texte)
+    clean = _re.sub(r"[\s\u202f]*\[\d+\]", "", texte)
+    clean = "\n".join(l for l in clean.split("\n") if not _re.search(r"extraits?|informations? fournies?|sources? fournies?", l, _re.I)).strip() or clean
+    sugg = suggest_questions(question, clean) if src else []
+    return {"result": {"answer": clean, "emergency": False, "categories": [], "niveau": None,
                        "specialite": None, "questions": [],
-                       "sources": [] if "pas trouvé" in texte.lower() else cites(sources, texte)}}
+                       "sources": src, "suggestions": sugg}}
 
 
 def n_triage(state):
@@ -102,9 +107,9 @@ def n_orientation_reponse(state):
                  + NUMEROS + "). Ne conduis pas toi-même.\n" + t["justification"])
     else:
         parties = [t["justification"], DELAIS[niveau],
-                   f"Spécialité conseillée : **{o['specialite']}**. {o['raison']}"]
+                   o['raison']]
         if t["signaux_alerte"]:
-            parties.append("Appelle les secours si : " + " ; ".join(t["signaux_alerte"]) + ".")
+            parties.append("Consulte rapidement ou appelle les secours si tu remarques : " + " ; ".join(t["signaux_alerte"]) + ".")
         texte = "\n".join(p for p in parties if p)
     return {"result": {"answer": texte, "emergency": niveau == 1, "categories": [], "niveau": niveau,
                        "specialite": o["specialite"], "questions": [], "sources": []}}

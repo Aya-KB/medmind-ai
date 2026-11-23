@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import { LogoMark } from './components/Logo'
+import Dashboard from './Dashboard'
 
 const emptyArticle = {
   title: '',
@@ -13,7 +14,7 @@ const emptyArticle = {
 }
 
 export default function Admin({ onBack }) {
-  const [tab, setTab] = useState('articles')
+  const [tab, setTab] = useState('dashboard')
   const [articles, setArticles] = useState([])
   const [doctors, setDoctors] = useState([])
   const [form, setForm] = useState(emptyArticle)
@@ -388,6 +389,12 @@ export default function Admin({ onBack }) {
 
         <div className="admin-tabs">
           <button
+            className={`admin-tab ${tab === 'dashboard' ? 'active' : ''}`}
+            onClick={() => { setTab('dashboard'); setShowForm(false) }}
+          >
+            Tableau de bord
+          </button>
+          <button
             className={`admin-tab ${tab === 'articles' ? 'active' : ''}`}
             onClick={() => { setTab('articles'); setShowForm(false) }}
           >
@@ -403,6 +410,8 @@ export default function Admin({ onBack }) {
 
         {loading ? (
           <div className="admin-panel admin-empty">Chargement...</div>
+        ) : tab === 'dashboard' ? (
+          <Dashboard />
         ) : tab === 'articles' ? (
           <section className="admin-panel">
             <div className="admin-panel-head">

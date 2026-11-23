@@ -98,3 +98,7 @@ def init_db() -> None:
     with connect() as c:
         c.executescript(SCHEMA)
         _migrate(c)
+        try:
+            c.execute("ALTER TABLE sessions ADD COLUMN last_seen TEXT")
+        except sqlite3.OperationalError:
+            pass

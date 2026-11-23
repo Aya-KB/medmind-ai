@@ -79,6 +79,14 @@ def current_user(request: Request) -> dict:
         ).fetchone()
     if not row:
         raise HTTPException(status_code=401, detail="Session expirée. Reconnecte-toi.")
+    try:
+        from datetime import datetime, timedelta, timezone
+        limite = (datetime.now(timezone.utc) - timedelta(seconds=60)).isoformat(timespec="seconds")
+        with connect() as c:
+            c.execute("UPDATE sessions SET last_seen = ? WHERE token_hash = ? AND (last_seen IS NULL OR last_seen < ?)",
+                      (now_iso(), _sha(token), limite))
+    except Exception:
+        pass  # le suivi d'activité ne doit jamais bloquer une requête
     user = dict(row)
     user["memory_enabled"] = bool(user["memory_enabled"])
     user["pro_verified"] = bool(user["pro_verified"])

@@ -66,7 +66,7 @@ function UserMessage({ m, index, canEdit, onEdit }) {
 export default function MessageView({ m, index = 0, canEdit = false, onEdit = () => {} }) {
   if (m.role === 'user') return <UserMessage m={m} index={index} canEdit={canEdit} onEdit={onEdit} />
 
-  const level = m.niveau ? LEVELS[m.niveau] : null
+  const level = m.niveau === 1 ? LEVELS[1] : null
   return (
     <div className="msg assistant">
       <div className="avatar-col"><LogoMark size={28} /></div>
@@ -115,9 +115,10 @@ export default function MessageView({ m, index = 0, canEdit = false, onEdit = ()
           <div className="sources">
             <span className="sources-label">Sources</span>
             {m.sources.map((s) => (
-              <span key={s.id} className="chip" title={`Pertinence : ${s.score}`}>
-                <Icon name="doc" size={12} /> [{s.id}] {s.source}, p.{s.page}
-              </span>
+              <a key={s.id} className="chip" href={/^https?:\/\//.test(s.url || '') ? s.url : undefined}
+                 target="_blank" rel="noopener noreferrer">
+                <Icon name="doc" size={12} /> {s.source}, p.{s.page}
+              </a>
             ))}
           </div>
         )}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Consult, Prep, Timeline } from './Tools'
-import { Watch } from './Lot5'
 import Drug from './Drug'
 import { LabsPhoto, Rx } from './Docs'
 
@@ -8,7 +7,6 @@ export const COPILOT_TOOLS = [
   ['consult', 'Après la consultation'],
   ['timeline', 'Mes bilans'],
   ['prep', 'Préparer ma consultation'],
-  ['watch', 'Veille'],
   ['drug', 'Médicament'],
   ['rx', 'Ordonnance'],
   ['labs', 'Bilan en photo'],
@@ -37,7 +35,6 @@ export default function CopilotTools({ initial, onClose, onChanged }) {
           {tab === 'consult' && <Consult />}
           {tab === 'timeline' && <Timeline />}
           {tab === 'prep' && <Prep />}
-          {tab === 'watch' && <Watch />}
           {tab === 'drug' && <Drug />}
           {tab === 'rx' && <Rx />}
           {tab === 'labs' && <LabsPhoto onChanged={onChanged} />}

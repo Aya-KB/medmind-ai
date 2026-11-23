@@ -80,21 +80,12 @@ function Why({ w }) {
   )
 }
 
-export default function Insights({ m }) {
+export default function Insights({ m, onAsk = () => {}, showSuggestions = false }) {
   if (m.role !== 'assistant' || m.error) return null
   const text = m.answer || m.content || ''
-  const label = (n) => (m.sources || []).find((s) => s.id === n)?.source || 'source ' + n
   return (
     <div className="insights">
       {text && <div className="insight-actions"><Listen text={text} /></div>}
-      {(m.sources || []).some((s) => /^https?:\/\//.test(s.url || '')) && (
-        <div className="src-list">
-          <strong>Sources :</strong>
-          {m.sources.filter((s) => /^https?:\/\//.test(s.url || '')).map((s) => (
-            <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer">[{s.id}] {s.source}</a>
-          ))}
-        </div>
-      )}
       {m.polyglot && (
         <details className="insight">
           <summary>Ce que j'ai compris (traduction)</summary>
@@ -106,33 +97,12 @@ export default function Insights({ m }) {
           </div>
         </details>
       )}
-      {m.why && (
-        <details className="insight">
-          <summary>Pourquoi cette orientation ?</summary>
-          <div className="insight-body"><Why w={m.why} /></div>
-        </details>
-      )}
-      {m.incertitude && (
-        <details className="insight">
-          <summary>Carte d'incertitude</summary>
-          <div className="insight-body unc-grid">
-            {BLOCKS.map(([k, title, sub, cls]) => (
-              <div key={k} className={'unc-col ' + cls}>
-                <strong>{title}</strong>
-                <small>{sub}</small>
-                {m.incertitude[k].length === 0 ? <p className="muted small">Rien à signaler.</p> : (
-                  <ul>
-                    {m.incertitude[k].map((it, i) => (
-                      <li key={i}>
-                        {typeof it === 'string' ? it : <>{it.texte} <span className="chip">{label(it.source)}</span></>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-        </details>
+      {showSuggestions && m.suggestions?.length > 0 && (
+        <div className="suggestions followups">
+          {m.suggestions.map((q) => (
+            <button key={q} onClick={() => onAsk(q)}>{q}</button>
+          ))}
+        </div>
       )}
     </div>
   )

@@ -153,3 +153,57 @@ def verify(user_id: int, req: VerifyReq, _: dict = Depends(require_admin)):
         c.execute("UPDATE users SET pro_verified = ? WHERE id = ? AND role = 'medecin'",
                   (1 if req.verified else 0, user_id))
     return {"ok": True}
+
+
+
+@router.get("/stats")
+def stats(_: dict = Depends(require_admin)):
+    from datetime import datetime, timedelta, timezone
+    from app.db import connect
+    now = datetime.now(timezone.utc)
+    iso = lambda d: d.isoformat(timespec="seconds")
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    today, d7 = iso(midnight), iso(now - timedelta(days=7))
+    d14 = iso(midnight - timedelta(days=13))
+    with connect() as c:
+        one = lambda q, *a: c.execute(q, a).fetchone()[0]
+        roles = {(r["role"] or "patient"): r["n"] for r in c.execute("SELECT role, COUNT(*) n FROM users GROUP BY role")}
+        per_day = {r["d"]: r["n"] for r in c.execute(
+            "SELECT substr(created_at,1,10) d, COUNT(*) n FROM messages WHERE role='user' AND created_at >= ? GROUP BY d", (d14,))}
+        try:
+            articles = one("SELECT COUNT(*) FROM articles")
+        except Exception:
+            articles = None
+        data = {
+            "users_total": one("SELECT COUNT(*) FROM users"),
+            "roles": roles,
+            "new_users_7d": one("SELECT COUNT(*) FROM users WHERE created_at >= ?", d7),
+            "doctors_pending": one("SELECT COUNT(*) FROM users WHERE role='medecin' AND COALESCE(pro_verified,0)=0"),
+            "conversations_total": one("SELECT COUNT(*) FROM conversations"),
+            "conversations_today": one("SELECT COUNT(*) FROM conversations WHERE created_at >= ?", today),
+            "questions_today": one("SELECT COUNT(*) FROM messages WHERE role='user' AND created_at >= ?", today),
+            "questions_total": one("SELECT COUNT(*) FROM messages WHERE role='user'"),
+            "emergencies_7d": one("SELECT COUNT(*) FROM messages WHERE role='assistant' AND created_at >= ? AND payload LIKE '%\"emergency\": true%'", d7),
+            "emergencies_total": one("SELECT COUNT(*) FROM messages WHERE role='assistant' AND payload LIKE '%\"emergency\": true%'"),
+            "active_sessions": one("SELECT COUNT(*) FROM sessions WHERE expires_at > ?", iso(now)),
+            "articles": articles,
+        }
+    data["per_day"] = [{"day": (midnight - timedelta(days=i)).strftime("%Y-%m-%d"),
+                        "n": per_day.get((midnight - timedelta(days=i)).strftime("%Y-%m-%d"), 0)}
+                       for i in range(13, -1, -1)]
+    return data
+
+
+@router.get("/online")
+def online(_: dict = Depends(require_admin)):
+    from datetime import datetime, timedelta, timezone
+    from app.db import connect
+    now = datetime.now(timezone.utc)
+    recent = (now - timedelta(minutes=5)).isoformat(timespec="seconds")
+    with connect() as c:
+        rows = c.execute(
+            "SELECT u.id, u.name, u.email, u.role, s.created_at, COALESCE(s.last_seen, s.created_at) seen "
+            "FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.expires_at > ? "
+            "ORDER BY seen DESC LIMIT 100", (now.isoformat(timespec="seconds"),)).fetchall()
+    return [{"id": r["id"], "name": r["name"], "email": r["email"], "role": r["role"] or "patient",
+             "since": r["created_at"], "last_seen": r["seen"], "online": r["seen"] >= recent} for r in rows]

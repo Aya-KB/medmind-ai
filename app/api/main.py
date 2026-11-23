@@ -167,7 +167,7 @@ def save_exchange(c, user_id: int, conv_id, title: str, user_text: str, answer: 
 
 
 def payload_of(result: dict) -> dict:
-    return {k: result.get(k) for k in ("emergency", "categories", "niveau", "specialite", "questions", "sources", "why", "incertitude", "polyglot")}
+    return {k: result.get(k) for k in ("emergency", "categories", "niveau", "specialite", "questions", "sources", "why", "suggestions", "polyglot")}
 
 
 def check_message(text: str) -> str:
@@ -195,7 +195,15 @@ def role_profil(user: dict) -> str:
 
 def run_agents(messages: list, user: dict) -> dict:
     try:
-        return (set_access(user), multilingual(messages, role_profil(user), user))[1]
+        result = (set_access(user), multilingual(messages, role_profil(user), user))[1]
+        if (isinstance(result, dict) and not result.get("emergency") and not result.get("suggestions")
+                and not result.get("questions") and (result.get("sources") or result.get("niveau"))):
+            last = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+            ans = result.get("answer") or ""
+            if last and len(ans) > 40:
+                from app.rag.grounded import suggest_questions
+                result["suggestions"] = suggest_questions(last, ans)
+        return result
     except Exception:
         raise HTTPException(status_code=500, detail="Le service a rencontré une erreur. Réessaie dans un instant.")
 
