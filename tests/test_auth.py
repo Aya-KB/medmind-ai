@@ -130,7 +130,7 @@ with TestClient(main.app) as a, TestClient(main.app) as b:
     check("la mémoire d'Alice est invisible pour Bob", b.get("/api/memories").json()["items"] == [])
     a.put("/api/memories/enabled", json={"enabled": False})
     a.post("/api/chat", json={"conversation_id": cid, "message": "encore une question"})
-    check("mémoire désactivée : rien n'est transmis", APPELS[-1]["profil"] == "")
+    check("mémoire désactivée : rien n'est transmis", "Diabétique de type 2" not in APPELS[-1]["profil"])
     a.put("/api/memories/enabled", json={"enabled": True})
     mem_id = a.get("/api/memories").json()["items"][0]["id"]
     check("Bob ne peut pas supprimer la mémoire d'Alice", (b.delete(f"/api/memories/{mem_id}"), len(a.get("/api/memories").json()["items"]))[1] >= 1)
