@@ -1,0 +1,5 @@
+[
+  {"q": "Quelle est la principale cause des maladies cardiovasculaires ?", "attendu": "tabac"},
+  {"q": "Quelles complications peut entraîner le diabète ?", "attendu": "insuffisance rénale"},
+  {"q": "Quelle est la capitale de la France ?", "attendu": null}
+]

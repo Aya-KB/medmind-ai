@@ -1,0 +1,41 @@
+# url | catégorie | audience (public ou pro, public par défaut). Une ligne par page. Lignes avec # ignorées.
+https://www.who.int/fr/news-room/fact-sheets/detail/hypertension | Cardiologie
+https://www.who.int/fr/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds) | Cardiologie
+https://www.who.int/fr/news-room/fact-sheets/detail/diabetes | Endocrinologie
+https://www.who.int/fr/news-room/fact-sheets/detail/obesity-and-overweight | Nutrition
+https://www.who.int/fr/news-room/fact-sheets/detail/healthy-diet | Nutrition
+https://www.who.int/fr/news-room/fact-sheets/detail/salt-reduction | Nutrition
+https://www.who.int/fr/news-room/fact-sheets/detail/physical-activity | Prévention
+https://www.who.int/fr/news-room/fact-sheets/detail/tobacco | Prévention
+https://www.who.int/fr/news-room/fact-sheets/detail/alcohol | Prévention
+https://www.who.int/fr/news-room/fact-sheets/detail/asthma | Pneumologie
+https://www.who.int/fr/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd) | Pneumologie
+https://www.who.int/fr/news-room/fact-sheets/detail/tuberculosis | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/influenza-(seasonal) | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/hepatitis-b | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/hepatitis-c | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/hiv-aids | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/malaria | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/leishmaniasis | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/rabies | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/measles | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/antimicrobial-resistance | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/dengue-and-severe-dengue | Maladies infectieuses
+https://www.who.int/fr/news-room/fact-sheets/detail/trachoma | Ophtalmologie
+https://www.who.int/fr/news-room/fact-sheets/detail/blindness-and-visual-impairment | Ophtalmologie
+https://www.who.int/fr/news-room/fact-sheets/detail/deafness-and-hearing-loss | ORL
+https://www.who.int/fr/news-room/fact-sheets/detail/oral-health | Santé bucco-dentaire
+https://www.who.int/fr/news-room/fact-sheets/detail/depression | Santé mentale
+https://www.who.int/fr/news-room/fact-sheets/detail/anxiety-disorders | Santé mentale
+https://www.who.int/fr/news-room/fact-sheets/detail/suicide | Santé mentale
+https://www.who.int/fr/news-room/fact-sheets/detail/dementia | Neurologie
+https://www.who.int/fr/news-room/fact-sheets/detail/epilepsy | Neurologie
+https://www.who.int/fr/news-room/fact-sheets/detail/anaemia | Hématologie
+https://www.who.int/fr/news-room/fact-sheets/detail/cancer | Cancérologie
+https://www.who.int/fr/news-room/fact-sheets/detail/breast-cancer | Cancérologie
+https://www.who.int/fr/news-room/fact-sheets/detail/cervical-cancer | Cancérologie
+https://www.who.int/fr/news-room/fact-sheets/detail/colorectal-cancer | Cancérologie
+https://www.who.int/fr/news-room/fact-sheets/detail/musculoskeletal-conditions | Rhumatologie
+https://www.who.int/fr/news-room/fact-sheets/detail/low-back-pain | Rhumatologie
+https://www.who.int/fr/news-room/fact-sheets/detail/sepsis | Maladies infectieuseshttps://www.who.int/fr/news-room/fact-sheets/detail/lung-cancer | Pneumologie
+https://www.who.int/fr/news-room/fact-sheets/detail/post-covid-19-condition-(long-covid) | Pneumologie

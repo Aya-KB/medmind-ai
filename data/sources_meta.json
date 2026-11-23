@@ -1,0 +1,30 @@
+{
+  "WONCA_definition1.pdf": {
+    "title": "WONCA Europe, La définition européenne de la médecine générale - médecine de famille (2002)",
+    "audience": "pro", "layout": false
+  },
+  "exercer108_compagnon_A_ss_coupe.pdf": {
+    "title": "Compagnon et al (2013), Définitions et descriptions des compétences en médecine générale, exercer 108",
+    "audience": "pro", "layout": false, "page_offset": 147, "skip_pages": [8]
+  },
+  "bungener-2009-la-prise-en-charge-du-cancer-quel-partage-des-roles-entre-medecine-generale-et-medecine-specialisee.pdf": {
+    "title": "Bungener et al (2009), La prise en charge du cancer : quel partage des rôles entre médecine générale et médecine spécialisée",
+    "url": "https://stm.cairn.info/revue-pratiques-et-organisation-des-soins-2009-3-page-191?lang=fr",
+    "audience": "pro", "layout": false, "page_offset": 189, "skip_pages": [1]
+  },
+  "gallais-2020-medecine-generale-psychiatrie-et-soins-primaires-regard-de-generaliste.pdf": {
+    "title": "Gallais (2020), Médecine générale, psychiatrie et soins primaires : regard de généraliste, Médecine 16(2)",
+    "url": "https://stm.cairn.info/revue-medecine-2020-2-page-77?lang=fr",
+    "audience": "pro", "layout": false, "page_offset": 75, "skip_pages": [1, 8]
+  },
+  "bloy-2008-lincertitude-en-medecine-generale-sources-formes-et-accommodements-possibles.pdf": {
+    "title": "Bloy (2008), L'incertitude en médecine générale : sources, formes et accommodements possibles, Sciences sociales et santé 26(1)",
+    "url": "https://stm.cairn.info/revue-sciences-sociales-et-sante-2008-1-page-67?lang=fr",
+    "audience": "pro", "layout": false, "page_offset": 65, "skip_pages": [1, 23, 24, 26]
+  },
+  "medsci20092511p971.pdf": {
+    "title": "Gilgenkrantz (2009), La métamorphose de la médecine (analyse de livre), médecine/sciences 25",
+    "url": "http://dx.doi.org/10.1051/medsci/20092511971",
+    "audience": "pro", "layout": false, "page_offset": 970
+  }
+}

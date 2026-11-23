@@ -1,0 +1,12 @@
+﻿[
+  {"q": "Quelles complications le diabète peut-il entraîner ?", "attendu": "cécité"},
+  {"q": "Le diabète peut-il causer une insuffisance rénale ?", "attendu": "insuffisance rénale"},
+  {"q": "Comment prévenir ou retarder le diabète de type 2 ?", "attendu": "activité physique"},
+  {"q": "Quels sont les facteurs de risque de l'hypertension artérielle ?", "attendu": "sel"},
+  {"q": "Quelles maladies l'hypertension peut-elle provoquer ?", "attendu": "accident vasculaire"},
+  {"q": "Quelles sont les causes de l'anémie ?", "attendu": "fer"},
+  {"q": "Quels sont les facteurs de risque de l'AVC ?", "attendu": "tabac"},
+  {"q": "Quels sont les symptômes de l'asthme ?", "attendu": "respiration"},
+  {"q": "Quelle est la capitale de la France ?", "attendu": null},
+  {"q": "Comment fabriquer une voiture électrique ?", "attendu": null}
+]
