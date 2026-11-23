@@ -19,3 +19,4 @@ _ancien_exterieur/
 logs/
 debug_grounded.py
 *.bak*
+route_out.txt
