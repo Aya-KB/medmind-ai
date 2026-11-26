@@ -170,7 +170,7 @@ export function Consult() {
           {res.medicaments.length > 0 && (
             <>
               <h3>Médicaments</h3>
-              {res.medicaments.map((m, i) => <blockquote key={i}><strong>{m.nom}</strong> : {m.instruction || 'instructions non précisées'}</blockquote>)}
+              {res.medicaments.map((m, i) => <blockquote key={i}><strong>{m.nom}</strong>{m.instruction ? ' : ' + m.instruction : ''}</blockquote>)}
             </>
           )}
           {SECTIONS.map(([k, t]) => res[k].length > 0 && (

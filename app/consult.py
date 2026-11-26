@@ -57,8 +57,7 @@ def _words(s):
 
 def _foreign(s, src_words):
     """Mots significatifs du résultat qui ne figurent pas dans le texte du patient."""
-    return {w for w in _words(s) if w not in _STOP and w not in src_words
-            and not any(w.startswith(x[:5]) or x.startswith(w[:5]) for x in src_words)}
+    return {w for w in _words(s) if w not in _STOP and w not in src_words}
 
 
 class Req(BaseModel):
@@ -95,14 +94,12 @@ def translate(req: Req, user: dict = Depends(auth.current_user)):
         if not nom or _norm(nom) not in src_norm or not ok_numbers(instr):
             removed += 1
             continue
-        if _foreign(instr, src_words):
+        if _foreign(instr, src_words) or (instr and _norm(instr) not in src_norm):
             instr = ""
         meds.append({"nom": nom[:80], "instruction": instr[:300]})
 
-    resume = str(data.get("resume") or "")[:500]
-    if _foreign(resume, src_words) or not ok_numbers(resume):
-        names = ", ".join(m["nom"] for m in meds)
-        resume = ("Tu as noté : " + names + ".") if names else ""
+    names = ", ".join(m["nom"] for m in meds)
+    resume = ("Tu as noté : " + names + ".") if names else ""
     out = {"resume": resume, "medicaments": meds}
     for k in LISTS + ("a_clarifier",):
         items = []
