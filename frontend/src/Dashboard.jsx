@@ -59,7 +59,6 @@ export default function Dashboard() {
         <Stat label="Questions aujourd'hui" value={s.questions_today} hint={`${s.questions_total} au total`} />
         <Stat label="Conversations" value={s.conversations_total} hint={`${s.conversations_today} aujourd'hui`} />
         <Stat label="Urgences détectées" value={s.emergencies_7d} hint={`7 jours · ${s.emergencies_total} au total`} />
-        <Stat label="Médecins à vérifier" value={s.doctors_pending} />
         <Stat label="Articles" value={s.articles} />
       </div>
 

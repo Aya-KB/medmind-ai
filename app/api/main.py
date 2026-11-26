@@ -197,7 +197,8 @@ def run_agents(messages: list, user: dict) -> dict:
     try:
         result = (set_access(user), multilingual(messages, role_profil(user), user))[1]
         if (isinstance(result, dict) and not result.get("emergency") and not result.get("suggestions")
-                and not result.get("questions") and (result.get("sources") or result.get("niveau"))):
+                and not result.get("questions") and not result.get("smalltalk")
+                and "sort de mon domaine" not in (result.get("answer") or "")):
             last = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
             ans = result.get("answer") or ""
             if last and len(ans) > 40:
@@ -228,7 +229,7 @@ def register(req: RegisterReq, response: Response):
         raise HTTPException(status_code=400, detail="Tu dois accepter les conditions pour créer un compte.")
     name = re.sub(r"[\x00-\x1f]", "", req.name).strip()[:60]
     pw_hash = auth.hash_password(req.password)
-    role = req.role if req.role in articles.ROLES else "patient"
+    role = req.role if req.role in ("patient", "etudiant") else "patient"
     ts = now_iso()
     try:
         with connect() as c:

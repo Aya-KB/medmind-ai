@@ -400,12 +400,6 @@ export default function Admin({ onBack }) {
           >
             Articles ({articles.length})
           </button>
-          <button
-            className={`admin-tab ${tab === 'doctors' ? 'active' : ''}`}
-            onClick={() => { setTab('doctors'); setShowForm(false) }}
-          >
-            Médecins ({doctors.length})
-          </button>
         </div>
 
         {loading ? (

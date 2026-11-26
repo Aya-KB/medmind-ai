@@ -7,7 +7,6 @@ const LEVELS = [
   ['orig', 'Original'],
   ['grand_public', 'Grand public'],
   ['etudiant', 'Étudiant'],
-  ['expert', 'Expert'],
 ]
 
 export default function Portal({ user, onOpenChat, onAskAboutArticle, onLogout, onAdmin, onTools }) {
@@ -73,7 +72,6 @@ export default function Portal({ user, onOpenChat, onAskAboutArticle, onLogout, 
       </header>
 
       <main className="portal-main">
-        {user.role === 'medecin' && !user.pro_verified && <ProBanner />}
         {article ? (
           <article className="article">
             <button className="linklike" onClick={() => setArticle(null)}>← Retour aux articles</button>

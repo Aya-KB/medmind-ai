@@ -114,11 +114,7 @@ export default function AuthScreen({ onAuth }) {
                 <select value={role} onChange={(e) => setRole(e.target.value)}>
                   <option value="patient">Patient / grand public</option>
                   <option value="etudiant">Étudiant en médecine</option>
-                  <option value="medecin">Médecin / professionnel de santé</option>
                 </select>
-                {role === 'medecin' && (
-                  <span className="hint">Le contenu réservé aux professionnels sera activé après vérification de ton statut.</span>
-                )}
               </label>
             )}
 

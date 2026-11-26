@@ -7,7 +7,9 @@ const VERDICTS = {
   vrai: ['Vrai', 'fc-vrai'],
   faux: ['Faux', 'fc-faux'],
   partiel: ['Partiellement vrai', 'fc-partiel'],
-  non_verifiable: ['Non vérifiable', 'fc-nv'],
+  non_verifiable: ['Pas de preuve', 'fc-nv'],
+  plutot_faux: ['Plutôt faux', 'fc-faux'],
+  a_nuancer: ['À nuancer', 'fc-partiel'],
 }
 
 function FactCheck() {
@@ -41,7 +43,7 @@ function FactCheck() {
         <div className="fc-result">
           <span className={'fc-badge ' + cls}>{label}</span>
           <p>{res.explication}</p>
-          {res.preuves.length > 0 && (
+          {false && res.preuves.length > 0 && (
             <>
               <h3>Ce que disent les sources</h3>
               {res.preuves.map((p, i) => (
@@ -49,13 +51,15 @@ function FactCheck() {
               ))}
             </>
           )}
-          <h3>Réponse à renvoyer au groupe</h3>
+          <h3>À renvoyer au groupe</h3>
           <p className="fc-reply">{res.reponse_courte}</p>
           <button className="btn-ghost" onClick={copy}>{copied ? 'Copié ✓' : 'Copier la réponse'}</button>
-          {res.sources.length > 0 && (
+          {res.sources.some((s) => /^https?:\/\//.test(s.url || '')) && (
             <div className="sources">
-              <span className="sources-label">Sources consultées :</span>
-              {res.sources.map((s, i) => <span key={i} className="chip">{s.source}{s.page ? ' · p.' + s.page : ''}</span>)}
+              <span className="sources-label">Pour en savoir plus :</span>
+              {res.sources.filter((s) => /^https?:\/\//.test(s.url || '')).map((s, i) => (
+                <a key={i} className="chip" href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a>
+              ))}
             </div>
           )}
           <p className="muted small">Outil d'information : il ne remplace pas l'avis d'un médecin.</p>
