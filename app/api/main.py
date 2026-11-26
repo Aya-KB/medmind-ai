@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from app import pro
 from app import docs_ai
 from app import drugs_index
-from app import admin, articles, consult, features, prep, timeline, study, appraise, voice, watch, drug, polyglot, auth, memory
+from app import admin, articles, features, prep, timeline, study, appraise, voice, watch, drug, polyglot, auth, memory
 from app.agents.analyses import analyser
 from app.agents.orchestrator import run
 from app.rag.retriever import set_access
