@@ -39,6 +39,28 @@ def _nums(s):
     return {round(float(n.replace(",", ".")), 4) for n in re.findall(r"\d+(?:[.,]\d+)?", s or "")}
 
 
+_STOP = set("""le la les un une des de du d l et ou a au aux en est sont as es ai tu te ton ta tes t il elle ils on nous vous je me mon ma mes
+que qui quoi quel quelle quels quelles ce cet cette ces se sa son ses pour par sur dans avec sans pas plus ne n y ca cela
+dit dis dire dois doit prendre prends pris prescrit prescrire prescrite donne donner donne medecin docteur dr
+dose doses duree combien quelle pendant moment prise fois jour jours semaine semaines mois matin soir midi
+note notes indique indication precise precisee precis information autre autres aucun aucune rien tout toute
+si quand comment pourquoi faut falloir devoir pouvoir peux peut revenir rendez controle examen examens
+traitement medicament medicaments""".split())
+
+
+def _words(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", (s or "").lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return {w for w in re.findall(r"[a-z]{4,}", s)}
+
+
+def _foreign(s, src_words):
+    """Mots significatifs du résultat qui ne figurent pas dans le texte du patient."""
+    return {w for w in _words(s) if w not in _STOP and w not in src_words
+            and not any(w.startswith(x[:5]) or x.startswith(w[:5]) for x in src_words)}
+
+
 class Req(BaseModel):
     text: str
 
@@ -58,6 +80,7 @@ def translate(req: Req, user: dict = Depends(auth.current_user)):
         raise HTTPException(status_code=502, detail="Réponse illisible. Réessaie.")
 
     src_norm, src_nums = _norm(text), _nums(text)
+    src_words = _words(text)
     removed = 0
 
     def ok_numbers(s):
@@ -72,15 +95,21 @@ def translate(req: Req, user: dict = Depends(auth.current_user)):
         if not nom or _norm(nom) not in src_norm or not ok_numbers(instr):
             removed += 1
             continue
+        if _foreign(instr, src_words):
+            instr = ""
         meds.append({"nom": nom[:80], "instruction": instr[:300]})
 
-    out = {"resume": str(data.get("resume") or "")[:500], "medicaments": meds}
+    resume = str(data.get("resume") or "")[:500]
+    if _foreign(resume, src_words) or not ok_numbers(resume):
+        names = ", ".join(m["nom"] for m in meds)
+        resume = ("Tu as noté : " + names + ".") if names else ""
+    out = {"resume": resume, "medicaments": meds}
     for k in LISTS + ("a_clarifier",):
         items = []
         for s in (data.get(k) or [])[:10]:
             if not isinstance(s, str) or not s.strip():
                 continue
-            if k != "a_clarifier" and not ok_numbers(s):
+            if k != "a_clarifier" and (not ok_numbers(s) or _foreign(s, src_words)):
                 removed += 1
                 continue
             items.append(s.strip()[:300])
