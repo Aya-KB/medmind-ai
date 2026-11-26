@@ -213,7 +213,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
 
       <main className="main">
         <div className="top-actions">
-          <button className="back-portal" onClick={() => setToolTab('consult')}>Outils</button>
+          <button className="back-portal" onClick={() => setToolTab('timeline')}>Outils</button>
           <button className="back-portal" onClick={onBack}>← Portail</button>
         </div>
         <header className="topbar">

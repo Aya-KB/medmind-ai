@@ -4,7 +4,6 @@ import Drug from './Drug'
 import { LabsPhoto, Rx } from './Docs'
 
 export const COPILOT_TOOLS = [
-  ['consult', 'Après la consultation'],
   ['timeline', 'Mes bilans'],
   ['prep', 'Préparer ma consultation'],
   ['drug', 'Médicament'],

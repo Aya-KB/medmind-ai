@@ -374,7 +374,7 @@ export default function Tools({ initialTab = 'factcheck', onBack }) {
           <button className={tab === 'appraise' ? 'on' : ''} onClick={() => setTab('appraise')}>Lecture critique</button>
           <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Confidentialité</button>
         </div>
-        {tab === 'factcheck' ? <FactCheck /> : tab === 'consult' ? <Consult /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'cards' ? <Cards /> : tab === 'appraise' ? <Appraise /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
+        {tab === 'factcheck' ? <FactCheck /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'cards' ? <Cards /> : tab === 'appraise' ? <Appraise /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
       </main>
     </div>
   )
