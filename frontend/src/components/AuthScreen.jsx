@@ -109,16 +109,6 @@ export default function AuthScreen({ onAuth }) {
             </label>
 
             {register && (
-              <label>
-                Je suis
-                <select value={role} onChange={(e) => setRole(e.target.value)}>
-                  <option value="patient">Patient / grand public</option>
-                  <option value="etudiant">Étudiant en médecine</option>
-                </select>
-              </label>
-            )}
-
-            {register && (
               <label className="check">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                 <span>
