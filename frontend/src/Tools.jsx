@@ -293,12 +293,15 @@ export function Prep() {
         <>
           <button className="btn-solid no-print" onClick={() => window.print()}>Imprimer / Enregistrer en PDF</button>
           <div className="fc-result print-sheet">
+            <div className="sheet-head">
+              <span className="sheet-brand">MedMind IA</span>
+              <span className="sheet-date">Préparée le {new Date().toLocaleDateString('fr-FR')}</span>
+            </div>
             <h2>Fiche de consultation</h2>
-            <p className="muted">Préparée le {new Date().toLocaleDateString('fr-FR')}</p>
-            {res.resume && <p><strong>{res.resume}</strong></p>}
+            {res.resume && <div className="sheet-motif"><span>Motif de la consultation</span><p>{res.resume}</p></div>}
             {res.chronologie.length > 0 && (
               <div><h3>Chronologie</h3>
-                <ul>{res.chronologie.map((c, i) => <li key={i}><strong>{c.quand || '—'}</strong> : {c.evenement}</li>)}</ul></div>
+                <ul className="chrono">{res.chronologie.map((c, i) => <li key={i}><span className="when">{c.quand || '—'}</span><span>{c.evenement}</span></li>)}</ul></div>
             )}
             {res.medicaments.length > 0 && (
               <div><h3>Médicaments pris</h3>
@@ -312,9 +315,10 @@ export function Prep() {
                 {res.labs_ok > 0 && <p className="small">{res.labs_ok} autre(s) valeur(s) dans les normes du document.</p>}</div>
             )}
             <List title="Mes questions" items={res.questions} />
-            <List title="Questions que je pourrais aussi poser (suggestions)" items={res.suggestions} />
+            <List title="Autres questions possibles" items={res.suggestions} />
             <List title="À préciser au médecin" items={res.a_preciser} />
             {res.removed > 0 && <p className="muted small no-print">{res.removed} élément(s) retiré(s) car non retrouvés dans ce que tu as écrit.</p>}
+            <div className="sheet-notes"><h3>Notes du médecin</h3><div className="lines" /></div>
             <p className="muted small">Fiche préparée par le patient avec MedMind IA, à partir de ses propres déclarations et de ses bilans. Ce n'est ni un diagnostic ni un avis médical.</p>
           </div>
         </>
