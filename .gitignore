@@ -21,3 +21,4 @@ debug_grounded.py
 *.bak*
 route_out.txt
 patch_*.py
+chroma_db_backup/
