@@ -10,6 +10,7 @@ from app.agents.triage import PREFIXE_QUESTIONS_AR
 from app.features import llm, parse_json
 from app.guardrails.emergency import detecter_urgence
 from app.voice import FROM_FR, TARGETS, TO_FR, _digits
+from app.darija_guard import GLOSSAIRE, UNSURE_AR, body_mismatch
 
 router = APIRouter(prefix="/api/voice")
 MAX_AUDIO = 10 * 1024 * 1024
@@ -41,7 +42,7 @@ def multilingual(messages: list, profil: str, user: dict) -> dict:
     if not last or not needs_translation(last):
         return run(messages, profil)
     try:
-        d = parse_json(llm(TO_FR, "MESSAGE :\n<<<\n" + last[:1500] + "\n>>>", max_tokens=1200))
+        d = parse_json(llm(TO_FR + GLOSSAIRE, "MESSAGE :\n<<<\n" + last[:1500] + "\n>>>", max_tokens=1200))
         fr = re.sub(r"\s+", " ", str(d.get("fr") or "")).strip()[:1500]
         lang = d.get("lang")
     except Exception:
@@ -57,6 +58,9 @@ def multilingual(messages: list, profil: str, user: dict) -> dict:
                   "specialite": "Urgences", "questions": [], "sources": [],
                   "why": {"type": "garde_fou", "categories": cats}}
     else:
+        if body_mismatch(last, fr):
+            return {"answer": UNSURE_AR, "emergency": False, "categories": [], "niveau": None, "specialite": None,
+                    "questions": [], "sources": [], "smalltalk": True}
         result = run(messages[:-1] + [{"role": "user", "content": fr}], profil)
     answer_fr = result["answer"]
 
