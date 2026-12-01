@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from app import pro
 from app import docs_ai
 from app import drugs_index
-from app import admin, articles, features, prep, timeline, study, appraise, voice, watch, drug, polyglot, auth, memory
+from app import admin, articles, features, prep, timeline, study, voice, watch, drug, polyglot, auth, memory
 from app.agents.analyses import analyser
 from app.agents.orchestrator import run
 from app.rag.retriever import set_access
@@ -48,7 +48,6 @@ app.include_router(features.router)
 app.include_router(timeline.router)
 app.include_router(prep.router)
 app.include_router(study.router)
-app.include_router(appraise.router)
 app.include_router(watch.router)
 app.include_router(voice.router)
 app.include_router(drug.router)
