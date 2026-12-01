@@ -38,7 +38,7 @@ def vision_json(prompt: str, data: bytes, mime: str, max_tokens: int = 1800) -> 
     key = os.getenv("GROQ_API_KEY")
     if not key:
         raise HTTPException(status_code=500, detail="Clé GROQ_API_KEY introuvable.")
-    model = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+    model = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
     url = f"data:{mime};base64," + base64.b64encode(data).decode()
     try:
         r = httpx.post(
@@ -53,5 +53,7 @@ def vision_json(prompt: str, data: bytes, mime: str, max_tokens: int = 1800) -> 
         return parse_json(r.json()["choices"][0]["message"]["content"] or "")
     except Exception as e:
         print("Vision :", e)
-        raise HTTPException(status_code=502,
-                            detail="La lecture de la photo n'a pas fonctionné. Réessaie avec une photo plus nette, bien éclairée, sans reflet.")
+        down = any(k in str(e) for k in ("404", "429", "500", "502", "503", "504", "Connect", "Timeout", "timed out"))
+        raise HTTPException(status_code=503 if down else 502,
+                            detail=("Le service de lecture d'images est momentanément indisponible. Réessaie dans quelques minutes." if down
+                                    else "La lecture de la photo n'a pas fonctionné. Réessaie avec une photo plus nette, bien éclairée, sans reflet."))
