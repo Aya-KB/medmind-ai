@@ -86,17 +86,6 @@ export default function Insights({ m, onAsk = () => {}, showSuggestions = false 
   return (
     <div className="insights">
       {text && <div className="insight-actions"><Listen text={text} /></div>}
-      {m.polyglot && (
-        <details className="insight">
-          <summary>Ce que j'ai compris (traduction)</summary>
-          <div className="insight-body">
-            <p><strong>Ton message, en français :</strong> « {m.polyglot.user_fr} »</p>
-            {m.polyglot.answer_fr && <p><strong>Réponse en français :</strong><br />{m.polyglot.answer_fr}</p>}
-            {m.polyglot.warning && <p className="muted small">La traduction de la réponse n'a pas pu être vérifiée (chiffres différents) : seule la version française est fiable.</p>}
-            <p className="muted small">Traduction automatique : elle peut contenir des erreurs. Si ce n'est pas ce que tu voulais dire, reformule.</p>
-          </div>
-        </details>
-      )}
       {showSuggestions && m.suggestions?.length > 0 && (
         <div className="suggestions followups">
           {m.suggestions.map((q) => (
