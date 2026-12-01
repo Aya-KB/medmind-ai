@@ -3,6 +3,24 @@ import Icon from './Icon'
 import { LogoMark } from './Logo'
 import { renderText } from '../utils'
 
+// Sources affichées : seulement celles qui ont un lien vers un site de santé fiable
+const TRUSTED = ['who.int', 'sante.gouv.fr', 'solidarites-sante.gouv.fr', 'santepubliquefrance.fr', 'has-sante.fr', 'ameli.fr',
+  'inserm.fr', 'pasteur.fr', 'sante.gov.ma', 'cdc.gov', 'nih.gov', 'nhs.uk', 'medlineplus.gov', 'ansm.sante.fr']
+function realSources(list) {
+  const seen = new Set()
+  return (list || []).filter((s) => {
+    try {
+      const u = new URL(s.url || '')
+      if (!/^https?:$/.test(u.protocol)) return false
+      const host = u.hostname.replace(/^www\./, '')
+      if (!TRUSTED.some((d) => host === d || host.endsWith('.' + d))) return false
+      if (seen.has(s.url)) return false
+      seen.add(s.url)
+      return true
+    } catch { return false }
+  })
+}
+
 const LEVELS = {
   1: { label: 'Niveau 1 : urgence vitale', hint: 'Appelle les secours maintenant' },
   2: { label: 'Niveau 2 : urgent', hint: 'Consulter dans les 24 heures' },
@@ -111,13 +129,12 @@ export default function MessageView({ m, index = 0, canEdit = false, onEdit = ()
         {m.specialite && m.niveau !== 1 && (
           <div className="specialty"><Icon name="user" size={14} /> Consulter : <strong>{m.specialite}</strong></div>
         )}
-        {m.sources?.length > 0 && (
+        {realSources(m.sources).length > 0 && (
           <div className="sources">
-            <span className="sources-label">Sources</span>
-            {m.sources.map((s) => (
-              <a key={s.id} className="chip" href={/^https?:\/\//.test(s.url || '') ? s.url : undefined}
-                 target="_blank" rel="noopener noreferrer">
-                <Icon name="doc" size={12} /> {s.source}, p.{s.page}
+            <span className="sources-label">Pour en savoir plus</span>
+            {realSources(m.sources).map((s) => (
+              <a key={s.url} className="chip" href={s.url} target="_blank" rel="noopener noreferrer">
+                <Icon name="doc" size={12} /> {s.source}
               </a>
             ))}
           </div>
