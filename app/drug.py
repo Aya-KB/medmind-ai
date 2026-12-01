@@ -32,14 +32,25 @@ def _search(name: str, user_id: int):
         found = []
     hits, seen = [], set()
     for f in found:
-        if key and key in _norm(f["text"]):
+        if key and _norm(f["text"]).count(key) >= 2:  # sujet du passage, pas simple mention
             k = (f["source"], f["page"])
             if k in seen:
                 continue
             seen.add(k)
-            hits.append({"passage": re.sub(r"\s+", " ", f["text"]).strip()[:700],
+            hits.append({"passage": _cut(re.sub(r"\s+", " ", f["text"]).strip()),
                          "source": f["source"], "page": f["page"]})
     return hits[:4]
+
+
+def _cut(s: str, n: int = 700) -> str:
+    if len(s) <= n:
+        return s
+    head = s[:n]
+    i = max(head.rfind(". "), head.rfind("! "), head.rfind("? "))
+    if i < 250:
+        i = head.rfind(" ")
+        return head[:i].rstrip(" ,;:") + "…"
+    return head[:i + 1]
 
 
 def find_passages(name: str, user_id: int) -> dict:

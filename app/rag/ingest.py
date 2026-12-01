@@ -47,11 +47,36 @@ def read_file(path: Path, meta: dict):
 
 
 def chunk(text: str, size: int = 800, overlap: int = 150):
-    text = re.sub(r"\s+", " ", text).strip()
-    chunks, start = [], 0
-    while start < len(text):
-        chunks.append(text[start:start + size])
-        start += size - overlap
+    """Découpe aux frontières de phrases (jamais au milieu d'un mot), avec chevauchement."""
+    import re
+    text = (text or "").strip()
+    if not text:
+        return []
+    parts = []
+    for s in re.split(r"(?<=[.!?;:\u2022])\s+", text):
+        while len(s) > size:
+            cut = s.rfind(" ", 0, size)
+            if cut < size // 2:
+                cut = size
+            parts.append(s[:cut].strip())
+            s = s[cut:].strip()
+        if s:
+            parts.append(s)
+    chunks, cur, n = [], [], 0
+    for s in parts:
+        if cur and n + len(s) + 1 > size:
+            chunks.append(" ".join(cur))
+            keep, k = [], 0
+            for x in reversed(cur):
+                if k + len(x) > overlap:
+                    break
+                keep.insert(0, x)
+                k += len(x) + 1
+            cur, n = keep, k
+        cur.append(s)
+        n += len(s) + 1
+    if cur:
+        chunks.append(" ".join(cur))
     return chunks
 
 
