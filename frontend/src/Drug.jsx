@@ -22,9 +22,16 @@ function Result({ r, onPick }) {
         </>
       ) : (
         <>
-          <p>{r.known
-            ? <>Je reconnais ce médicament, mais aucune notice de la plateforme n&apos;est indexée pour « {r.name} ». Je ne peux donc rien en dire de plus.</>
-            : <>Je ne reconnais pas « {r.name} » dans ma liste de médicaments et aucune notice de la plateforme ne le mentionne.</>} Lis la notice de la boîte ou demande à ton pharmacien.</p>
+          {r.known && r.general ? (
+            <>
+              <p>{r.general}</p>
+              <p className="muted small">Information générale, pas une notice. Pour la dose et les précautions, lis la notice de la boîte ou demande à ton pharmacien.</p>
+            </>
+          ) : (
+            <p>{r.known
+              ? <>Je reconnais ce médicament, mais je n&apos;ai pas d&apos;explication fiable à te donner.</>
+              : <>Je ne reconnais pas « {r.name} » dans ma liste de médicaments.</>} Lis la notice de la boîte ou demande à ton pharmacien.</p>
+          )}
           {!r.known && r.proches && r.proches.length > 0 && (
             <p className="small">Tu voulais peut-être : {r.proches.map((n) => <button key={n} type="button" className="chip chip-btn" onClick={() => onPick(n)}>{n}</button>)}</p>
           )}
