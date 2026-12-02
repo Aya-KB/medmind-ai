@@ -196,7 +196,12 @@ def role_profil(user: dict) -> str:
 
 def run_agents(messages: list, user: dict) -> dict:
     try:
+        from app.spell import prepare
+        messages, note = prepare(messages)
         result = (set_access(user), multilingual(messages, role_profil(user), user))[1]
+        if (note and isinstance(result, dict) and not result.get('emergency') and not result.get('smalltalk')
+                and 'pas trouvé' not in (result.get('answer') or '')):
+            result['answer'] = note + '\n\n' + (result.get('answer') or '')
         if (isinstance(result, dict) and not result.get("emergency") and not result.get("suggestions")
                 and not result.get("questions") and not result.get("smalltalk")
                 and "sort de mon domaine" not in (result.get("answer") or "")
