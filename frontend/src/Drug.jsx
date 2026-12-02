@@ -41,7 +41,7 @@ function Result({ r, onPick }) {
   )
 }
 
-export default function Drug() {
+export default function Drug({ initialFile }) {
   const [name, setName] = useState('')
   const [sugg, setSugg] = useState([])
   const [classes, setClasses] = useState([])
@@ -52,6 +52,7 @@ export default function Drug() {
   const [read, setRead] = useState(null)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  useEffect(() => { if (initialFile) scan(null, initialFile) }, []) // eslint-disable-line
 
   useEffect(() => { api.drugSuggest('', '').then((r) => { setClasses(r.classes); setSrc(r.source || null) }).catch(() => {}) }, [])
   useEffect(() => {
@@ -70,9 +71,9 @@ export default function Drug() {
     try { setResults([await api.drugLookup(q)]) } catch (x) { setErr(x.message) } finally { setBusy(false) }
   }
 
-  async function scan(e) {
-    const f = e.target.files?.[0]
-    e.target.value = ''
+  async function scan(e, given) {
+    const f = given || e?.target?.files?.[0]
+    if (e?.target) e.target.value = ''
     if (!f) return
     setBusy(true); setErr(''); setResults(null); setRead(null)
     try {

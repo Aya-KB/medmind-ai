@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
+import { shrink } from './imageUtil'
 import Icon from './components/Icon'
 import { LogoMark } from './components/Logo'
 import Sidebar from './components/Sidebar'
@@ -27,6 +28,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
   const [sidebar, setSidebar] = useState(false)
   const [modal, setModal] = useState(null)
   const [toolTab, setToolTab] = useState(null)
+  const [toolFile, setToolFile] = useState(null)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState(null)
   const [onlyStarred, setOnlyStarred] = useState(false)
@@ -160,20 +162,37 @@ export default function Chat({ user, setUser, onBack, seed }) {
 
   async function uploadFile(file) {
     if (loading) return
-    setMessages((m) => [...m, { role: 'user', content: 'Bilan envoyé : ' + file.name }])
+    const isImage = (file.type || '').startsWith('image/')
+    setMessages((m) => [...m, { role: 'user', content: (isImage ? 'Photo envoyée : ' : 'Document envoyé : ') + file.name }])
     setLoading(true)
     try {
-      const data = await api.analyze(file, activeId)
-      if (!data.ok) {
-        setMessages((m) => [...m, { role: 'assistant', error: true, answer: data.erreur }])
+      const sent = isImage ? await shrink(file) : file
+      const data = await api.analyzeDoc(sent, activeId)
+      if (data.kind === 'labs_pdf') {
+        const res = await api.analyze(file, activeId)
+        if (!res.ok) {
+          setMessages((m) => [...m, { role: 'assistant', error: true, answer: res.erreur }])
+        } else {
+          setActiveId(res.conversation_id)
+          setMessages((m) => {
+            const copy = m.slice()
+            copy[copy.length - 1] = { ...copy[copy.length - 1], id: res.user_message_id }
+            return [...copy, { role: 'assistant', analysis: res, content: res.resume, id: res.assistant_message_id }]
+          })
+          refresh()
+        }
       } else {
         setActiveId(data.conversation_id)
         setMessages((m) => {
           const copy = m.slice()
           copy[copy.length - 1] = { ...copy[copy.length - 1], id: data.user_message_id }
-          return [...copy, { role: 'assistant', analysis: data, content: data.resume, id: data.assistant_message_id }]
+          return [...copy, { role: 'assistant', ...data, id: data.assistant_message_id }]
         })
         refresh()
+        if (data.open_tool) {
+          setToolFile(isImage ? sent : null)
+          setToolTab(data.open_tool)
+        }
       }
     } catch (e) {
       guard(e)
@@ -262,7 +281,7 @@ export default function Chat({ user, setUser, onBack, seed }) {
         )}
       </main>
 
-      {toolTab && <CopilotTools initial={toolTab} onClose={() => setToolTab(null)} onChanged={refresh} />}
+      {toolTab && <CopilotTools initial={toolTab} initialFile={toolFile} onClose={() => { setToolTab(null); setToolFile(null) }} onChanged={refresh} />}
       {modal === 'limits' && <LimitsModal onClose={() => setModal(null)} />}
       {modal === 'memory' && (
         <MemoryModal onClose={() => setModal(null)}

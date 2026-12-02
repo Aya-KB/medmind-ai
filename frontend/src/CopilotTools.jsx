@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Consult, Prep, Timeline } from './Tools'
 import Drug from './Drug'
 import { LabsPhoto, Rx } from './Docs'
@@ -11,7 +11,8 @@ export const COPILOT_TOOLS = [
   ['labs', 'Bilan en photo'],
 ]
 
-export default function CopilotTools({ initial, onClose, onChanged }) {
+export default function CopilotTools({ initial, onClose, onChanged, initialFile }) {
+  const first = useRef(initialFile || null)
   const [tab, setTab] = useState(initial)
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
@@ -28,15 +29,15 @@ export default function CopilotTools({ initial, onClose, onChanged }) {
         <div className="modal-body">
           <div className="cats" role="tablist">
             {COPILOT_TOOLS.map(([k, label]) => (
-              <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>
+              <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => { first.current = null; setTab(k) }}>{label}</button>
             ))}
           </div>
           {tab === 'consult' && <Consult />}
           {tab === 'timeline' && <Timeline />}
           {tab === 'prep' && <Prep />}
-          {tab === 'drug' && <Drug />}
-          {tab === 'rx' && <Rx />}
-          {tab === 'labs' && <LabsPhoto onChanged={onChanged} />}
+          {tab === 'drug' && <Drug initialFile={first.current} />}
+          {tab === 'rx' && <Rx initialFile={first.current} />}
+          {tab === 'labs' && <LabsPhoto onChanged={onChanged} initialFile={first.current} />}
         </div>
       </div>
     </div>

@@ -176,7 +176,8 @@ function Calculators() {
       if (!(p >= 2 && p <= 400)) return setOut({ err: 'Indique un poids en kg (ex : 57).' })
       return setOut({ main: 'Environ ' + fmt(p * 0.03) + ' à ' + fmt(p * 0.035) + ' litres d\u2019eau par jour', text: '(30 à 35 ml par kg).', note: 'Repère général. Il faut plus en cas de chaleur, de sport ou de fièvre. En cas de maladie du rein ou du cœur, demande l\u2019avis de ton médecin.' })
     }
-    if (!(a >= 10 && a <= 100)) return setOut({ err: 'Indique ton âge en années (ex : 30).' })
+    if (!(a >= 1 && a <= 100)) return setOut({ err: 'Indique ton âge en années (ex : 30).' })
+    if (a < 10) return setOut({ err: 'Ce calcul concerne les adolescents et les adultes (à partir de 10 ans). Chez un enfant, le pouls normal est plus rapide : demande conseil à un médecin ou un pédiatre.' })
     setOut({ main: 'Fréquence cardiaque maximale théorique : ' + (220 - a) + ' battements par minute', text: '', note: 'Formule simple (220 moins l\u2019âge), indicative. Elle varie d\u2019une personne à l\u2019autre. Demande conseil à un médecin avant de reprendre un sport intense.' })
   }
 

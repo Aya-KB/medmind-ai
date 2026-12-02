@@ -100,6 +100,7 @@ export const api = {
   proStatus: () => request('GET', '/api/pro/status'),
   proRequest: (license_no) => request('POST', '/api/pro/request', { license_no }),
   verifyDoctor: (id, verified) => request('POST', '/api/admin/users/' + id + '/verify', { verified }),
+  analyzeDoc: (file, conversationId) => { const f = new FormData(); f.append('file', file); if (conversationId) f.append('conversation_id', String(conversationId)); return request('POST', '/api/docs/chat', f, true) },
   memories: () => request('GET', '/api/memories'),
   deleteMemory: (id) => request('DELETE', '/api/memories/' + id),
   clearMemories: () => request('DELETE', '/api/memories'),

@@ -9,6 +9,7 @@ from fastapi import (BackgroundTasks, Depends, FastAPI, File, Form, HTTPExceptio
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from app import docs_chat
 from app import pro
 from app import docs_ai
 from app import drugs_index
@@ -56,6 +57,7 @@ app.include_router(drugs_index.router)
 app.include_router(docs_ai.router)
 app.include_router(pro.router)
 app.include_router(tracker.router)
+app.include_router(docs_chat.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -197,7 +199,8 @@ def run_agents(messages: list, user: dict) -> dict:
         result = (set_access(user), multilingual(messages, role_profil(user), user))[1]
         if (isinstance(result, dict) and not result.get("emergency") and not result.get("suggestions")
                 and not result.get("questions") and not result.get("smalltalk")
-                and "sort de mon domaine" not in (result.get("answer") or "")):
+                and "sort de mon domaine" not in (result.get("answer") or "")
+                and "pas trouvé" not in (result.get("answer") or "")):
             last = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
             ans = result.get("answer") or ""
             if last and len(ans) > 40:

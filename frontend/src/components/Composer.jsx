@@ -27,7 +27,7 @@ export default function Composer({ value, onChange, onSend, onFile, busy, onLimi
                   onKeyDown={onKeyDown} placeholder="Décris tes symptômes ou pose une question"
                   aria-label="Ton message" maxLength={2000} />
         <div className="composer-actions">
-          <input ref={file} type="file" accept="application/pdf" hidden
+          <input ref={file} type="file" accept="application/pdf,image/*" hidden
                  onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
           <button className="round ghost" onClick={() => file.current?.click()} disabled={busy}
                   aria-label="Envoyer un bilan en PDF" title="Envoyer un bilan en PDF">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from './api'
 import { shrink } from './imageUtil'
 
@@ -33,7 +33,7 @@ function download(text, name, type) {
 }
 
 /* ------------------------------------------------------------ ordonnance */
-export function Rx() {
+export function Rx({ initialFile }) {
   const [rows, setRows] = useState(null)
   const [plan, setPlan] = useState(null)
   const [err, setErr] = useState('')
@@ -41,11 +41,12 @@ export function Rx() {
   const [busy, setBusy] = useState(false)
   const [start, setStart] = useState(() => new Date().toISOString().slice(0, 10))
   const empty = () => ({ nom: '', dosage: '', posologie: '', duree: '' })
+  useEffect(() => { if (initialFile) pick(null, initialFile) }, []) // eslint-disable-line
   const set = (i, k) => (e) => setRows(rows.map((r, j) => (j === i ? { ...r, [k]: e.target.value } : r)))
 
-  async function pick(e) {
-    const f = e.target.files?.[0]
-    e.target.value = ''
+  async function pick(e, given) {
+    const f = given || e?.target?.files?.[0]
+    if (e?.target) e.target.value = ''
     if (!f) return
     setBusy(true); setErr(''); setInfo(''); setPlan(null); setRows(null)
     try {
@@ -146,19 +147,20 @@ export function Rx() {
 }
 
 /* ------------------------------------------------------------ bilan en photo */
-export function LabsPhoto({ onChanged }) {
+export function LabsPhoto({ onChanged, initialFile }) {
   const [rows, setRows] = useState(null)
   const [res, setRes] = useState(null)
   const [err, setErr] = useState('')
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
   const empty = () => ({ nom: '', valeur: '', unite: '', ref_min: '', ref_max: '' })
+  useEffect(() => { if (initialFile) pick(null, initialFile) }, []) // eslint-disable-line
   const set = (i, k) => (e) => setRows(rows.map((r, j) => (j === i ? { ...r, [k]: e.target.value } : r)))
   const num = (v) => { const x = parseFloat(String(v).replace(',', '.')); return Number.isFinite(x) ? x : null }
 
-  async function pick(e) {
-    const f = e.target.files?.[0]
-    e.target.value = ''
+  async function pick(e, given) {
+    const f = given || e?.target?.files?.[0]
+    if (e?.target) e.target.value = ''
     if (!f) return
     setBusy(true); setErr(''); setInfo(''); setRes(null); setRows(null)
     try {
