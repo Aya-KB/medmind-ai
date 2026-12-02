@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import { Cards, SimPatient } from './Study'
-import { Appraise, Voice, Watch } from './Lot5'
+import { Voice, Watch } from './Lot5'
+import Tracker from './Tracker'
 
 const VERDICTS = {
   vrai: ['Vrai', 'fc-vrai'],
@@ -378,7 +379,7 @@ export default function Tools({ initialTab = 'factcheck', onBack }) {
           <button className={tab === 'appraise' ? 'on' : ''} onClick={() => setTab('appraise')}>Lecture critique</button>
           <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Confidentialité</button>
         </div>
-        {tab === 'factcheck' ? <FactCheck /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'appraise' ? <Appraise /> : tab === 'cards' ? <Cards /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
+        {tab === 'factcheck' ? <FactCheck /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'tracker' ? <Tracker /> : tab === 'cards' ? <Cards /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
       </main>
     </div>
   )

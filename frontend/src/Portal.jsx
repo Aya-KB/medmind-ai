@@ -64,6 +64,7 @@ export default function Portal({ user, onOpenChat, onAskAboutArticle, onLogout, 
         <span className="wordmark"><LogoMark size={30} /> Med<b>Mind</b> IA</span>
         <div className="portal-user">
           <span>{user.name}</span>
+          <button className="linklike" onClick={() => onTools('tracker')}>Mon carnet</button>
           <button className="linklike" onClick={() => onTools('factcheck')}>Anti-rumeurs</button>
           <button className="linklike" onClick={() => onTools('appraise')}>Lecture critique</button>
           <button className="linklike" onClick={() => onTools('privacy')}>Confidentialité</button>
