@@ -1,6 +1,5 @@
 .env
 .env.*
-chroma_db/
 *.db
 *.sqlite
 *.sqlite3
@@ -22,7 +21,6 @@ debug_grounded.py
 route_out.txt
 patch_*.py
 chroma_db_backup/
-chroma_db/
 chroma_db_backup/
 node_modules/
 frontend/node_modules/
