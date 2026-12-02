@@ -174,8 +174,6 @@ class DxReq(BaseModel):
 
 
 def need_sim(user):
-    if not can_sim(user):
-        raise HTTPException(status_code=403, detail="Réservé aux étudiants et aux médecins vérifiés.")
 
 
 @router.post("/sim/start")

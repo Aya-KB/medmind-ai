@@ -375,9 +375,10 @@ export default function Tools({ initialTab = 'factcheck', onBack }) {
       <main className="portal-main">
         <div className="cats">
           <button className={tab === 'factcheck' ? 'on' : ''} onClick={() => setTab('factcheck')}>Anti-rumeurs</button>
+          <button className={tab === 'appraise' ? 'on' : ''} onClick={() => setTab('appraise')}>Lecture critique</button>
           <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Confidentialité</button>
         </div>
-        {tab === 'factcheck' ? <FactCheck /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'cards' ? <Cards /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
+        {tab === 'factcheck' ? <FactCheck /> : tab === 'timeline' ? <Timeline /> : tab === 'prep' ? <Prep /> : tab === 'sim' ? <SimPatient /> : tab === 'appraise' ? <Appraise /> : tab === 'cards' ? <Cards /> : tab === 'watch' ? <Watch /> : tab === 'voice' ? <Voice /> : <Privacy />}
       </main>
     </div>
   )

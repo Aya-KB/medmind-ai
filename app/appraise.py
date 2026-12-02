@@ -50,8 +50,6 @@ def _nums(s):
 @router.post("")
 def appraise(text: Optional[str] = Form(None), file: Optional[UploadFile] = File(None),
              user: dict = Depends(auth.current_user)):
-    if not can_sim(user):
-        raise HTTPException(status_code=403, detail="Réservé aux étudiants et aux médecins vérifiés.")
     auth.rate_limit(f"appr|{user['id']}", 5, 60)
     src = (text or "").strip()
     if file is not None and file.filename:

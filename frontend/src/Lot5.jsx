@@ -22,7 +22,7 @@ export function Appraise() {
   return (
     <section>
       <h1 className="portal-title">Lecture critique d'une étude</h1>
-      <p className="muted">Réservé aux étudiants et aux médecins vérifiés. Colle le texte (ou le résumé) d'une étude, ou envoie un PDF avec du texte.</p>
+      <p className="muted">Colle le texte (ou le résumé) d'une étude, ou envoie un PDF avec du texte.</p>
       <form className="admin-form" onSubmit={run}>
         <textarea rows="9" value={text} onChange={(e) => setText(e.target.value)} disabled={!!file}
                   placeholder="Colle ici le résumé ou le texte de l'étude (200 caractères minimum)…" />

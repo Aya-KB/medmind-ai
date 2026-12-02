@@ -95,7 +95,7 @@ def main():
         print("\n--- Accès réservés (étudiants et médecins vérifiés) ---")
         for role in ("patient", "medecin"):
             expect(role, "POST", "/api/study/sim/start", 403, json={})
-            expect(role, "POST", "/api/appraise", 403, data={"text": "court"})
+            expect(role, "POST", "/api/appraise", 400, data={"text": "court"})  # appraise ouvert à tous
         for role in ("etudiant", "admin"):
             expect(role, "POST", "/api/appraise", 400, data={"text": "court"})
 
