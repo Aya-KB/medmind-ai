@@ -156,42 +156,51 @@ function Journal() {
 
 function Calculators() {
   const [which, setWhich] = useState('imc')
-  const [v, setV] = useState({ poids: '', taille: '', age: '', regles: '' })
-  const set = (k) => (e) => setV({ ...v, [k]: e.target.value })
-  const p = num(v.poids), t = num(v.taille), a = num(v.age)
-  let out = null
-  if (which === 'imc' && p > 0 && t > 50) {
-    const imc = p / ((t / 100) ** 2)
-    const cat = imc < 18.5 ? 'insuffisance pondérale' : imc < 25 ? 'poids dans la norme' : imc < 30 ? 'surpoids' : 'obésité'
-    out = (<><strong>IMC : {fmt(imc)}</strong> : {cat} (repères de l&apos;OMS pour adultes).<p className="muted small">Ne s&apos;applique pas aux enfants, aux femmes enceintes ni aux sportifs très musclés. L&apos;IMC ne remplace pas l&apos;avis d&apos;un médecin.</p></>)
+  const [v, setV] = useState({ poids: '', taille: '', age: '' })
+  const [out, setOut] = useState(null)
+  const set = (k) => (e) => { setV({ ...v, [k]: e.target.value }); setOut(null) }
+  const pick = (k) => { setWhich(k); setOut(null) }
+
+  function calc(e) {
+    e.preventDefault()
+    const p = num(v.poids), a = num(v.age)
+    let t = num(v.taille)
+    if (t > 0 && t < 3) t = t * 100  // 1,64 m -> 164 cm
+    if (which === 'imc') {
+      if (!(p >= 2 && p <= 400) || !(t >= 50 && t <= 250)) return setOut({ err: 'Indique un poids en kg (ex : 57) et une taille (ex : 164 ou 1,64).' })
+      const imc = p / ((t / 100) ** 2)
+      const cat = imc < 18.5 ? 'insuffisance pondérale' : imc < 25 ? 'poids dans la norme' : imc < 30 ? 'surpoids' : 'obésité'
+      return setOut({ main: 'IMC : ' + fmt(imc), text: cat + ' (repères de l\u2019OMS pour adultes).', note: 'Ne s\u2019applique pas aux enfants, aux femmes enceintes ni aux sportifs très musclés. L\u2019IMC ne remplace pas l\u2019avis d\u2019un médecin.' })
+    }
+    if (which === 'eau') {
+      if (!(p >= 2 && p <= 400)) return setOut({ err: 'Indique un poids en kg (ex : 57).' })
+      return setOut({ main: 'Environ ' + fmt(p * 0.03) + ' à ' + fmt(p * 0.035) + ' litres d\u2019eau par jour', text: '(30 à 35 ml par kg).', note: 'Repère général. Il faut plus en cas de chaleur, de sport ou de fièvre. En cas de maladie du rein ou du cœur, demande l\u2019avis de ton médecin.' })
+    }
+    if (!(a >= 10 && a <= 100)) return setOut({ err: 'Indique ton âge en années (ex : 30).' })
+    setOut({ main: 'Fréquence cardiaque maximale théorique : ' + (220 - a) + ' battements par minute', text: '', note: 'Formule simple (220 moins l\u2019âge), indicative. Elle varie d\u2019une personne à l\u2019autre. Demande conseil à un médecin avant de reprendre un sport intense.' })
   }
-  if (which === 'eau' && p > 0) {
-    out = (<><strong>Environ {fmt(p * 0.03)} à {fmt(p * 0.035)} litres d&apos;eau par jour</strong> (30 à 35 ml par kg).<p className="muted small">Repère général. Il faut plus en cas de chaleur, de sport ou de fièvre. En cas de maladie du rein ou du cœur, demande l&apos;avis de ton médecin.</p></>)
-  }
-  if (which === 'fc' && a >= 10 && a <= 100) {
-    out = (<><strong>Fréquence cardiaque maximale théorique : {220 - a} battements par minute.</strong><p className="muted small">Formule simple (220 moins l&apos;âge), donnée à titre indicatif. Elle varie d&apos;une personne à l&apos;autre. Demande conseil à un médecin avant de reprendre un sport intense.</p></>)
-  }
-  if (which === 'dpa' && v.regles) {
-    const d = new Date(v.regles + 'T12:00:00')
-    const dpa = new Date(d.getTime() + 280 * 86400000)
-    const sa = Math.floor((Date.now() - d.getTime()) / (7 * 86400000))
-    out = (<><strong>Date prévue d&apos;accouchement : {dpa.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</strong>{sa >= 0 && sa <= 45 ? <p>Aujourd&apos;hui : environ {sa} semaines d&apos;aménorrhée.</p> : null}<p className="muted small">Calcul pour un cycle de 28 jours. La date est confirmée par l&apos;échographie et ton médecin ou ta sage-femme.</p></>)
-  }
+
   return (
     <div style={{ display: 'grid', gap: 14 }}>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {[['imc', 'IMC'], ['eau', 'Besoin en eau'], ['fc', 'Fréquence cardiaque max'], ['dpa', 'Date d\u2019accouchement']].map(([k, l]) => (
-          <button key={k} className={which === k ? 'chip on' : 'chip'} onClick={() => setWhich(k)}
+        {[['imc', 'IMC'], ['eau', 'Besoin en eau'], ['fc', 'Fréquence cardiaque max']].map(([k, l]) => (
+          <button key={k} type="button" className={which === k ? 'chip on' : 'chip'} onClick={() => pick(k)}
                   style={{ cursor: 'pointer', fontWeight: which === k ? 700 : 500 }}>{l}</button>
         ))}
       </div>
-      <div className="admin-form" style={box}>
+      <form className="admin-form" onSubmit={calc} style={box}>
         {(which === 'imc' || which === 'eau') && <label>Poids (kg)<input inputMode="decimal" value={v.poids} onChange={set('poids')} style={{ width: 140 }} /></label>}
-        {which === 'imc' && <label>Taille (cm)<input inputMode="decimal" value={v.taille} onChange={set('taille')} style={{ width: 140 }} /></label>}
+        {which === 'imc' && <label>Taille (cm ou m)<input inputMode="decimal" value={v.taille} onChange={set('taille')} placeholder="164 ou 1,64" style={{ width: 140 }} /></label>}
         {which === 'fc' && <label>Âge (ans)<input inputMode="numeric" value={v.age} onChange={set('age')} style={{ width: 140 }} /></label>}
-        {which === 'dpa' && <label>Premier jour des dernières règles<input type="date" max={new Date().toISOString().slice(0, 10)} value={v.regles} onChange={set('regles')} /></label>}
-      </div>
-      {out && <div style={{ ...box, background: '#e3f1ef' }}>{out}</div>}
+        <button className="primary" type="submit">Calculer</button>
+      </form>
+      {out?.err && <p className="form-error" role="alert">{out.err}</p>}
+      {out && !out.err && (
+        <div style={{ ...box, background: '#e3f1ef' }}>
+          <strong>{out.main}</strong>{out.text ? ' : ' + out.text : ''}
+          <p className="muted small">{out.note}</p>
+        </div>
+      )}
     </div>
   )
 }

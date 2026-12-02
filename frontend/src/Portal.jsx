@@ -66,7 +66,6 @@ export default function Portal({ user, onOpenChat, onAskAboutArticle, onLogout, 
           <span>{user.name}</span>
           <button className="linklike" onClick={() => onTools('tracker')}>Mon carnet</button>
           <button className="linklike" onClick={() => onTools('factcheck')}>Anti-rumeurs</button>
-          <button className="linklike" onClick={() => onTools('appraise')}>Lecture critique</button>
           <button className="linklike" onClick={() => onTools('privacy')}>Confidentialité</button>
           {user.role === 'admin' && <button className="linklike" onClick={onAdmin}>Administration</button>}
           <button className="linklike" onClick={onLogout}>Déconnexion</button>
