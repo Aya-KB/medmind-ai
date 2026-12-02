@@ -174,6 +174,7 @@ class DxReq(BaseModel):
 
 
 def need_sim(user):
+    pass  # acces ouvert a tous
 
 
 @router.post("/sim/start")
