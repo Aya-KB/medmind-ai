@@ -32,6 +32,5 @@ __pycache__/
 *.bak*
 patch_*.py
 fix_*.py
-*_check.py
 logs/
 .env
