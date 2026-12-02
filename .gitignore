@@ -22,3 +22,16 @@ debug_grounded.py
 route_out.txt
 patch_*.py
 chroma_db_backup/
+chroma_db/
+chroma_db_backup/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+*.bak*
+patch_*.py
+fix_*.py
+*_check.py
+logs/
+.env
