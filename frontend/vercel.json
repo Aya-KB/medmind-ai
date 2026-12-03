@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://yrs-msgstr-reuters-faces.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://sound-markers-airplane-albums.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
