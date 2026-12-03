@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://sound-markers-airplane-albums.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://mac-nothing-karaoke-western.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
