@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://villages-timely-leslie-mpg.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://opening-metropolitan-codes-upload.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
