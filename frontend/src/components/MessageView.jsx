@@ -126,9 +126,6 @@ export default function MessageView({ m, index = 0, canEdit = false, onEdit = ()
           renderText(m.answer ?? m.content)
         )}
 
-        {m.specialite && m.niveau !== 1 && (
-          <div className="specialty"><Icon name="user" size={14} /> Consulter : <strong>{m.specialite}</strong></div>
-        )}
         {realSources(m.sources).length > 0 && (
           <div className="sources">
             <span className="sources-label">Pour en savoir plus</span>

@@ -112,7 +112,7 @@ def n_orientation_reponse(state):
                    o['raison']]
         if t["signaux_alerte"]:
             parties.append("Consulte rapidement ou appelle les secours si tu remarques : " + " ; ".join(t["signaux_alerte"]) + ".")
-        texte = "\n".join(p for p in parties if p)
+        texte = _clean_orient("\n".join(p for p in parties if p))
     return {"result": {"answer": texte, "emergency": niveau == 1, "categories": [], "niveau": niveau,
                        "specialite": o["specialite"], "questions": [], "sources": []}}
 
@@ -260,3 +260,14 @@ def _smalltalk_guard_v2(messages):
         return {"answer": _ANS[lang][kind], "emergency": False, "categories": [], "niveau": None, "specialite": None,
                 "questions": [], "sources": [], "smalltalk": True}
     return _smalltalk_guard(messages)
+
+
+def _clean_orient(texte):
+    """Retire les phrases écrites pour le système (« l'utilisateur… », « diriger vers… »)."""
+    bad = _re.compile(r"utilisateur|le patient est|diriger|orienter vers|spécialité conseillée|aucun probl[eè]me de sant", _re.I)
+    out = []
+    for line in texte.split("\n"):
+        parts = [s for s in _re.split(r"(?<=[.!?])\s+", line) if s.strip() and not bad.search(s)]
+        if parts:
+            out.append(" ".join(parts))
+    return "\n".join(out).strip() or texte
