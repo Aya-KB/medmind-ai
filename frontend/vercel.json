@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://mac-nothing-karaoke-western.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://villages-timely-leslie-mpg.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
