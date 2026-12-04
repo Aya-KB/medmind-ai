@@ -201,35 +201,15 @@ def clean_description(txt):
     return " ".join(keep)[:400]
 
 
-def imagerie_answer(info):
+def imagerie_answer(info):  # IMAGERIE_V2
     mod = info.get("modalite") if info.get("modalite") in EXAMS else None
     reg = _s(info.get("region"), 60)
-    explication = EXAMS[mod][1] if mod else ""
-    raw_desc = _s(info.get("description"), 500)
-    seen = normaliser(reg + " " + _s(info.get("texte"), 3000) + " " + raw_desc)
-    zone = next(((n, tx) for pat, n, tx in REGIONS if re.search(pat, seen)), None)
-    terms = [(w, s) for pat, w, s in GLOSS if re.search(pat, seen)]
-    desc = clean_description(raw_desc)
     head = SHORT.get(mod, "Image médicale")
-    lines = [f"**Type de document : {head}" + (f" ({reg})" if reg else "") + ".** Identification automatique, à vérifier.", ""]
-    if desc:
-        lines += ["**Ce que je vois (description technique, sans interprétation)**", desc, ""]
-    if terms:
-        lines += ["**Mots écrits sur l'image**"] + [f"- **{w}** : {s}" for w, s in terms] + [""]
-    lines += ["**Ce que je ne peux pas te dire** : si l'image est normale ou non. Je ne suis pas validé pour lire une image médicale, "
-              "et une erreur de ma part pourrait te rassurer à tort ou t'inquiéter pour rien. "
-              "Seuls le radiologue puis ton médecin peuvent le dire.", ""]
-    if explication:
-        lines += ["**À propos de cet examen**", explication, ""]
-    if zone:
-        lines += [f"**Ce que le radiologue étudie ({zone[0]})**", zone[1].split(". ")[0].rstrip(".") + ".", ""]
-    lines += ["**Pour que je t'explique TON cas, envoie-moi l'un de ces deux éléments**",
-              "- le **compte rendu écrit** du radiologue (PDF ou photo) : je t'en explique chaque terme en mots simples ;",
-              "- ou **pourquoi on t'a prescrit cet examen** et tes symptômes : je t'aide à évaluer l'urgence et à préparer tes questions.", "",
-              "**À demander à ton médecin** : la conclusion de l'examen en mots simples, ce qu'il faut surveiller ou refaire, "
-              "et quand tu recevras le compte rendu écrit.", ""]
-    lines.append("Si tu ressens une douleur intense, une difficulté à respirer, un malaise, ou une faiblesse ou un trouble de la parole "
-                 "ou de la vue qui apparaît d'un coup, appelle les secours (" + NUMEROS + ").")
+    lines = [f"**{head}" + (f" ({reg})" if reg else "") + ".** Identification automatique, à vérifier.", "",
+             "Je ne peux pas interpréter une image médicale : seul le radiologue peut dire si elle est normale ou non. "
+             "Une erreur de ma part pourrait te rassurer à tort ou t'inquiéter pour rien.", "",
+             "Pour que je puisse t'aider, envoie-moi le **compte rendu écrit** du radiologue (PDF ou photo) : "
+             "je t'en explique chaque terme en mots simples."]
     return "\n".join(lines)
 
 

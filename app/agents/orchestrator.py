@@ -19,13 +19,14 @@ class State(TypedDict, total=False):
     result: dict
 
 
-ROUTER = (
-    "Classe la conversation en une catégorie.\n"
-    "- situation_personnelle : la personne décrit SES symptômes ou ceux d'un proche, "
-    "ou répond à des questions de suivi d'un triage en cours.\n"
-    "- question_generale : question d'information générale sur une maladie, un examen, une valeur, "
-    "ou sans rapport avec la santé.\n"
-    "En cas de doute, choisis situation_personnelle.\n"
+ROUTER = (  # ROUTER_V2
+    "Classe UNIQUEMENT le dernier message de l'utilisateur en une catégorie.\n"
+    "- situation_personnelle : la personne décrit un NOUVEAU symptôme ou un nouveau problème de santé "
+    "qu'elle ressent elle-même ou un proche, et cherche à savoir quoi faire.\n"
+    "- question_generale : toute question d'information (comment soulager, quels signes surveiller, "
+    "quelles causes, un médicament, un examen, une valeur, une maladie), même sur le sujet "
+    "d'un symptôme déjà évoqué, ainsi que tout sujet sans rapport avec la santé.\n"
+    "En cas de doute, choisis question_generale.\n"
     'Réponds UNIQUEMENT en JSON : {"intent": "situation_personnelle" ou "question_generale"}'
 )
 
@@ -61,10 +62,22 @@ def n_urgence(state):
 
 
 def n_routeur(state):
-    data = chat_json(ROUTER, state["messages"])
+    msgs = state["messages"]
+    # Réponse à des questions de triage posées juste avant : on reste dans le triage
+    if len(msgs) >= 2 and msgs[-2].get("role") == "assistant" and "Pour mieux t'orienter" in msgs[-2].get("content", "")[:80]:
+        return {"intent": "situation_personnelle"}
+    dernier = [m for m in msgs if m["role"] == "user"][-1]
+    # INFO_RULE : une question d'information va au RAG, sauf si un nouveau symptome est decrit
+    _txt = dernier["content"].lower()
+    _nouveau = _re.search(r"\b(j'ai|jai|j\u2019ai|je ressens|je souffre|depuis (hier|ce matin|\d+|deux|trois))\b", _txt)
+    _info = _re.search(r"soulager|calmer|traitement|m[ée]dicament|doliprane|parac[ée]tamol|ibuprof[eè]ne|signes?|causes?|pourquoi|comment reconna|quand (dois|faut|appeler|consulter)|que faire|est-ce que je (prends?|peux)|dois-je|puis-je", _txt)
+    _fort = _re.search(r"soulager|traitement|m[ée]dicament|doliprane|parac[ée]tamol|ibuprof[eè]ne|anti-?inflammatoire|que prendre|quoi prendre|je prends?|je bois|prendre du", _txt)
+    if _info and (not _nouveau or _fort):
+        return {"intent": "question_generale"}
+    data = chat_json(ROUTER, [dernier])
     intent = data.get("intent") if data else None
     if intent not in ("situation_personnelle", "question_generale"):
-        intent = "situation_personnelle"
+        intent = "question_generale"
     return {"intent": intent}
 
 
