@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://ignored-ada-pts-act.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://frost-dec-appearing-knowing.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
