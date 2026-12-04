@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://ltd-mixing-jefferson-efficiently.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://meter-testimony-metric-becomes.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
