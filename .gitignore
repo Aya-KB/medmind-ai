@@ -32,3 +32,6 @@ patch_*.py
 fix_*.py
 logs/
 .env
+
+!chroma_db/
+!chroma_db/**
