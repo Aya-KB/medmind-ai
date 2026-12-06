@@ -129,21 +129,6 @@ export default function Admin({ onBack }) {
     }
   }
 
-  async function reindex() {
-    setBusy(true)
-    setError('')
-    setMessage('')
-
-    try {
-      const result = await api.reindexAdminArticles()
-      setMessage(`${result.indexed} article(s) indexé(s) sur ${result.total}.`)
-    } catch (e) {
-      setError(e.message)
-    } finally {
-      setBusy(false)
-    }
-  }
-
   async function toggleDoctor(doctor) {
     setBusy(true)
     setError('')
@@ -411,9 +396,6 @@ export default function Admin({ onBack }) {
             <div className="admin-panel-head">
               <h2>Gestion des articles</h2>
               <div className="admin-actions">
-                <button className="admin-back" disabled={busy} onClick={reindex}>
-                  Réindexer
-                </button>
                 <button className="admin-btn" disabled={busy} onClick={startNew}>
                   + Ajouter un article
                 </button>
