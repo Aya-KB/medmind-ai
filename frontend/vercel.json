@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://northeast-took-wishlist-increased.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://char-modify-carbon-such.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
