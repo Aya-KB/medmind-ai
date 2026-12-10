@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://char-modify-carbon-such.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://gray-adams-manufacturers-read.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
