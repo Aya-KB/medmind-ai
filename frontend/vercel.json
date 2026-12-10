@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://TON-URL.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://kingdom-housing-weight-versus.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
