@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://frankfurt-insight-pavilion-touch.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://highlighted-cashiers-degrees-influences.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
