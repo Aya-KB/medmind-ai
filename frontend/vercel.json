@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://statistics-musical-spots-believe.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://treating-scenes-wells-proof.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
